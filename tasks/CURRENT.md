@@ -69,7 +69,7 @@
 ## 2026-11-30 / 1월 말 내부 MVP 목표로 일정 압축
 
 - 다음 목표를 **2027-01-31 내부 MVP 데모**로 변경했습니다. 범위와 주차별 일정은 [압축 계획](https://github.com/kimwooyoung-wq/fitwise/blob/docs/22-week-execution-plan/tasks/JANUARY-MVP-PLAN.md), 변경 이슈는 [Issue #16](https://github.com/kimwooyoung-wq/fitwise/issues/16), 기존 계획 PR은 [PR #2](https://github.com/kimwooyoung-wq/fitwise/pull/2)입니다.
-- 현재 8주차는 계속 진행 중이며, PR #14의 CI 통과만으로 완료 처리하지 않습니다. Windows 로컬 Compose·migration/seed·API `/health` 확인은 사람 작업으로 남아 있습니다.
+- 최신 PR #14 문서 커밋의 [CI run 46280869308](https://github.com/kimwooyoung-wq/fitwise/actions/runs/46280869308)에서 mobile·API·database 세 job이 통과했습니다. 현재 8주차는 계속 진행 중이며 CI만으로 완료 처리하지 않습니다. Windows 로컬 Compose·migration/seed·API `/health` 확인은 사람 작업으로 남아 있습니다.
 - 1월 MVP **구현물 커버리지 40%**는 열린 PR 안의 증빙된 구현 범위를 새 MVP 분모로 계산한 값입니다. PR 미병합, 로컬 재현 미완료, 사용자 검증 전입니다. 이전 22주 게이트 통과율 4%와 다른 지표이므로 전체 프로젝트 완료율이나 출시 준비율로 해석하지 않습니다.
 - 팀 5인 테스트는 요청대로 계속 대기하며 참여 0명·결과 0건입니다. 실제 상품원 API/피드 권한과 자격증명이 확보되지 않으면 1월 데모는 합성 데이터로 유지합니다.
 - 1월 데모에 포함: 앱/API/DB 로컬 흐름, 최소 인증·RLS, 프로필/옷장, 상품 검색과 출처·최신성, 결정적 추천 근거, 후보 비교 및 구매/보류/사지 않음 결정, 재현 가능한 내부 시연.
