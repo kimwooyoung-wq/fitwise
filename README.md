@@ -10,8 +10,8 @@
 
 <br />
 
-![Status](https://img.shields.io/badge/STATUS-PRODUCT_DISCOVERY-D8FF3E?style=flat-square&labelColor=111111&color=D8FF3E)
-![Timeline](https://img.shields.io/badge/TIMELINE-3–6_MONTHS-F7F7F4?style=flat-square&labelColor=111111&color=F7F7F4)
+![Status](https://img.shields.io/badge/STATUS-FOUNDATION_IN_PROGRESS-D8FF3E?style=flat-square&labelColor=111111&color=D8FF3E)
+![Milestone](https://img.shields.io/badge/MILESTONE-INTERNAL_MVP_2027--01--31-F7F7F4?style=flat-square&labelColor=111111&color=F7F7F4)
 ![License](https://img.shields.io/badge/LICENSE-MIT-F7F7F4?style=flat-square&labelColor=111111&color=F7F7F4)
 
 </div>
@@ -201,7 +201,7 @@ FITWISE는 패션 에디토리얼의 절제된 분위기와 의사결정 도구�
 
 ## 08. Roadmap
 
-> **Execution plan** · 2026-10-08부터 2027-03-10까지 진행하는 [22주 주차별 과제](tasks/ROADMAP.md)를 기준으로 매주 산출물과 완료 조건을 점검합니다. 현재 과제는 [`tasks/CURRENT.md`](tasks/CURRENT.md)에서 확인합니다.
+> **다음 목표: 2027-01-31 내부 MVP 데모.** 범위와 주차별 압축 일정은 [January MVP plan](tasks/JANUARY-MVP-PLAN.md), 변경 기록은 [Issue #16](https://github.com/kimwooyoung-wq/fitwise/issues/16)에서 확인합니다. 22주 로드맵의 공개 베타·출시 항목은 이 내부 데모 이후로 미뤘습니다. 현재 기반 작업은 [`tasks/CURRENT.md`](tasks/CURRENT.md)에서 확인합니다.
 
 | Phase | Focus | Deliverable |
 |---|---|---|
@@ -212,7 +212,7 @@ FITWISE는 패션 에디토리얼의 절제된 분위기와 의사결정 도구�
 | 05 · Review Lens | 체형 기반 후기 분석 | 유사 후기, 속성 요약, 신뢰도 |
 | 06 · Launch | 품질 검증과 공개 | E2E 테스트, 성능 측정, 데모 |
 
-현재 단계는 **01 · Product Discovery**입니다. 구현보다 문제 검증과 제품 범위 확정을 우선합니다.
+현재 구현 기반은 **Foundation 진행 중**입니다. 관련 작업은 초안 PR에 있으며 아직 병합·사용자 검증 완료가 아닙니다. 2027-01-31 목표는 내부 MVP 데모이며 공개 출시가 아닙니다.
 
 ---
 
