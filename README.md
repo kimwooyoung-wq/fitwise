@@ -10,7 +10,7 @@
 
 <br />
 
-![Status](https://img.shields.io/badge/STATUS-PRODUCT_DISCOVERY-D8FF3E?style=flat-square&labelColor=111111&color=D8FF3E)
+![Status](https://img.shields.io/badge/STATUS-FOUNDATION-D8FF3E?style=flat-square&labelColor=111111&color=D8FF3E)
 ![Timeline](https://img.shields.io/badge/TIMELINE-3–6_MONTHS-F7F7F4?style=flat-square&labelColor=111111&color=F7F7F4)
 ![License](https://img.shields.io/badge/LICENSE-MIT-F7F7F4?style=flat-square&labelColor=111111&color=F7F7F4)
 
@@ -246,6 +246,7 @@ FITWISE는 패션 에디토리얼의 절제된 분위기와 의사결정 도구�
 | Document | Purpose | Status |
 |---|---|---|
 | [Project charter](docs/product/project-charter.md) | 22주 목표, P0 흐름, 범위·비목표, 단계 게이트와 변경 통제 | Baseline |
+| [Development setup](docs/development/setup.md) | Windows 로컬 PostgreSQL/pgvector, FastAPI·Expo 실행과 문제 해결 | Draft |
 | [Product requirements](docs/product/requirements.md) | 요구사항 ID, 수용 기준, 상태·품질·측정 이벤트 기준선 | v0 |
 | [Problem statement](docs/product/problem.md) | 문제, 가설, 검증 기준 | Draft |
 | [Product strategy](docs/product/product-strategy.md) | 차별화, 제품 루프, 사업 모델 가설 | Draft |
