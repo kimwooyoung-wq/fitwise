@@ -64,3 +64,14 @@
 추가 기준: [기능 결정 등록부](../docs/product/feature-decision-register.md)에서 설문 근거와 채택·보류·제외 상태를 관리하고, [데이터 증가와 앱 성능 계획](../docs/architecture/scalability-and-data-growth.md)에 따라 전체 카탈로그를 앱에 내려받지 않는다. [Figma 모바일 프로토타입 v1](../docs/design/figma-mobile-prototype.md)은 중복 경고와 `구매·보류·사지 않음` 결정을 포함한 사용성 검증 입력물이며, 문서나 디자인 추가만으로는 검증 게이트를 통과한 것이 아니므로 현재 진행률에는 가산하지 않는다.
 
 사업 기준: [실용적 옷장 가치와 수익 모델 v0](../docs/business/practical-wardrobe-and-revenue.md)에 따라 `사지 않음`도 유효한 결정으로 기록하고, 중복 경고·보유 옷 활용·제휴 표시와 유료 기능 지불 의향을 5인 테스트에서 검증한다. 이 문서 추가는 사업 가설의 명확화이며 현재 주차 진행률에는 가산하지 않는다.
+
+
+## 2026-11-30 / 1월 말 내부 MVP 목표로 일정 압축
+
+- 다음 목표를 **2027-01-31 내부 MVP 데모**로 변경했습니다. 범위와 주차별 일정은 [압축 계획](https://github.com/kimwooyoung-wq/fitwise/blob/docs/22-week-execution-plan/tasks/JANUARY-MVP-PLAN.md), 변경 이슈는 [Issue #16](https://github.com/kimwooyoung-wq/fitwise/issues/16), 기존 계획 PR은 [PR #2](https://github.com/kimwooyoung-wq/fitwise/pull/2)입니다.
+- 현재 8주차는 계속 진행 중이며, PR #14의 CI 통과만으로 완료 처리하지 않습니다. Windows 로컬 Compose·migration/seed·API `/health` 확인은 사람 작업으로 남아 있습니다.
+- 1월 MVP **구현물 커버리지 40%**는 열린 PR 안의 증빙된 구현 범위를 새 MVP 분모로 계산한 값입니다. PR 미병합, 로컬 재현 미완료, 사용자 검증 전입니다. 이전 22주 게이트 통과율 4%와 다른 지표이므로 전체 프로젝트 완료율이나 출시 준비율로 해석하지 않습니다.
+- 팀 5인 테스트는 요청대로 계속 대기하며 참여 0명·결과 0건입니다. 실제 상품원 API/피드 권한과 자격증명이 확보되지 않으면 1월 데모는 합성 데이터로 유지합니다.
+- 1월 데모에 포함: 앱/API/DB 로컬 흐름, 최소 인증·RLS, 프로필/옷장, 상품 검색과 출처·최신성, 결정적 추천 근거, 후보 비교 및 구매/보류/사지 않음 결정, 재현 가능한 내부 시연.
+- 1월 이후: Review Lens/생성형 요약, 5인 테스트·비공개 베타, 공개 배포·운영 부하검증, 판매자/관리자 포털, 결제·주문·ERP.
+- 다음 개발 우선순위는 인증·RLS의 최소 수직 흐름이며, 8주차 사람의 로컬 확인과 병행합니다. 이 업데이트는 계획과 지표 정의를 조정한 것이며 실제 구현량을 부풀리지 않습니다.
