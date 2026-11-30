@@ -251,6 +251,7 @@ FITWISE는 패션 에디토리얼의 절제된 분위기와 의사결정 도구�
 | [WOOYOUNG PROJECT OS 점검 기록](docs/operations/project-os-dashboard.md) | 프로젝트 홈 구현 범위, 연결 저장소, 동작 점검과 제한사항 | Active |
 | [Fashion app benchmark](docs/research/fashion-apps-implementation-benchmark-2026-11-30.md) | 공개 기능 비교와 FITWISE 적용 판단 | Draft |
 | [January MVP detailed spec](docs/product/january-mvp-detailed-spec.md) | 구매 흐름·예산·데이터·인증/RLS 수용 기준 | Draft |
+| [Synthetic catalog and image plan](docs/architecture/synthetic-catalog-and-image-plan.md) | 합성 의류 fixture, 이미지 권리와 저장 기준 | Draft |
 | Product requirements | MVP 요구사항과 제외 범위 | Planned |
 | User research | 인터뷰 계획과 결과 | Planned |
 | Architecture | 시스템과 데이터 흐름 | Planned |
