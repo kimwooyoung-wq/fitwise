@@ -96,6 +96,6 @@
 ## 즉시 다음 순서
 
 1. 사람이 Windows에서 [개발 환경 설정](../docs/development/setup.md)을 따라 DB/API를 실행하고 `/health`를 확인한다.
-2. 개발은 병행해서 인증/RLS 구현의 작업 범위를 Issue #16의 12/03~12/09 구간으로 쪼갠다.
+2. 개발은 [ADR-001 JWT/RLS 실행 문맥 결정](../docs/architecture/ADR-001-authenticated-db-context.md)을 기준으로 12/03~12/09 인증/RLS 작업을 진행한다. 현재 API는 Bearer token을 검증하지 않고 DB 런타임 역할도 RLS 우회 여부가 확인되지 않았으므로, 개인 데이터 CRUD는 검증 전 추가하지 않는다.
 3. 실제 상품 API/피드 권한과 테스트 자격증명이 있는지 확인한다. 없으면 합성 데모를 유지한다.
 4. 각 완료 증거를 GitHub Issue/PR과 Notion에 같은 상태로 기록한다.
