@@ -1,166 +1,39 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
+import { Link } from 'expo-router';
 
-import { requestRecommendations } from '../api/client';
-import { CatalogSearchPanel } from '../components/CatalogSearchPanel';
-import { RecommendationCard } from '../components/RecommendationCard';
-import { colors } from '../design/colors';
-import { RecommendationResponse, validateSearchInput } from '../domain/recommendation';
+const pieces = [
+  { name: '에스프레소 코튼 티', photo: require('../../assets/tee.jpg') },
+  { name: '아이보리 니트 폴로', photo: require('../../assets/shirts.jpg') },
+  { name: '체스트넛 코듀로이 재킷', photo: require('../../assets/rail.jpg') },
+];
 
-type ScreenState =
-  | { kind: 'idle' }
-  | { kind: 'loading' }
-  | { kind: 'success'; data: RecommendationResponse }
-  | { kind: 'empty' }
-  | { kind: 'error'; message: string };
-
-const initialQuery = '15만 원 이하 회사 워크숍에 입을 상의. 검은 슬랙스와 어울리면 좋겠어.';
-
-export default function SearchScreen() {
-  const [query, setQuery] = useState(initialQuery);
-  const [budget, setBudget] = useState('150000');
-  const [validation, setValidation] = useState<string | null>(null);
-  const [state, setState] = useState<ScreenState>({ kind: 'idle' });
-  const abortRef = useRef<AbortController | null>(null);
-
-  const search = useCallback(async () => {
-    const validated = validateSearchInput(query, budget);
-    if (!validated.ok) {
-      setValidation(validated.message);
-      return;
-    }
-
-    setValidation(null);
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setState({ kind: 'loading' });
-
-    try {
-      const data = await requestRecommendations(validated.query, validated.budget, controller.signal);
-      setState(data.recommendations.length ? { kind: 'success', data } : { kind: 'empty' });
-    } catch (error) {
-      if (error instanceof Error && error.name === 'AbortError') return;
-      setState({ kind: 'error', message: '추천 서버에 연결하지 못했습니다. API 실행 상태를 확인해 주세요.' });
-    }
-  }, [budget, query]);
-
-  useEffect(() => () => abortRef.current?.abort(), []);
-
-  return (
-    <SafeAreaView style={styles.safeArea}>
-      <KeyboardAvoidingView style={styles.safeArea} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <FlatList
-          data={state.kind === 'success' ? state.data.recommendations : []}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-          ListHeaderComponent={
-            <View style={styles.headerBlock}>
-              <Text style={styles.eyebrow}>FITWISE / DECISION PROTOTYPE</Text>
-              <Text style={styles.heading}>상황을 말하면,{`\n`}살 옷을 좁혀드려요.</Text>
-              <Text style={styles.description}>상품 수보다 추천 이유, 주의점, 데이터 신뢰도를 먼저 보여줍니다.</Text>
-              <Text style={styles.label}>찾는 상황과 옷</Text>
-              <TextInput
-                accessibilityLabel="찾는 상황과 옷"
-                multiline
-                value={query}
-                onChangeText={setQuery}
-                placeholder="예: 첫 출근에 입을 15만 원 이하 재킷"
-                placeholderTextColor={colors.placeholder}
-                style={[styles.input, styles.queryInput]}
-              />
-              <Text style={styles.label}>최대 예산</Text>
-              <TextInput
-                accessibilityLabel="최대 예산"
-                value={budget}
-                onChangeText={setBudget}
-                keyboardType="number-pad"
-                placeholder="150000"
-                placeholderTextColor={colors.placeholder}
-                style={styles.input}
-              />
-              {validation && <Text style={styles.validation} accessibilityRole="alert">{validation}</Text>}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="추천 결과 보기"
-                disabled={state.kind === 'loading'}
-                onPress={search}
-                style={({ pressed }) => [styles.cta, pressed && styles.ctaPressed]}
-              >
-                <Text style={styles.ctaText}>{state.kind === 'loading' ? '조건을 분석하는 중' : '추천 결과 보기'}</Text>
-              </Pressable>
-              {state.kind === 'loading' && <ActivityIndicator color={colors.amber} size="large" accessibilityLabel="추천 결과 로딩 중" />}
-              {state.kind === 'empty' && (
-                <View style={styles.stateBox}>
-                  <Text style={styles.stateTitle}>조건에 맞는 후보가 없습니다.</Text>
-                  <Text style={styles.stateBody}>예산을 높이거나 상황을 조금 넓혀 다시 검색해 주세요.</Text>
-                </View>
-              )}
-              {state.kind === 'error' && (
-                <View style={styles.stateBox}>
-                  <Text style={styles.stateTitle}>결과를 불러오지 못했습니다.</Text>
-                  <Text style={styles.stateBody}>{state.message}</Text>
-                  <Pressable accessibilityRole="button" onPress={search} style={styles.retry}>
-                    <Text style={styles.retryText}>다시 시도</Text>
-                  </Pressable>
-                </View>
-              )}
-              {state.kind === 'success' && (
-                <View style={styles.resultHeader}>
-                  <Text style={styles.eyebrow}>3 STRATEGIES</Text>
-                  <Text style={styles.resultTitle}>추천 결과</Text>
-                  <Text style={styles.stateBody}>{state.data.data_notice}</Text>
-                </View>
-              )}
-            </View>
-          }
-          renderItem={({ item }) => <RecommendationCard item={item} />}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
-          ListFooterComponent={(
-            <View>
-              <CatalogSearchPanel budgetText={budget} />
-              <Text style={styles.footer}>FITWISE는 현재 구매 결정을 검증하는 프로토타입입니다.</Text>
-            </View>
-          )}
-        />
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
+export default function Atelier() {
+  const [saved, setSaved] = useState<string[]>([]);
+  const [showSaved, setShowSaved] = useState(false);
+  const toggle = (name: string) => setSaved(old => old.includes(name) ? old.filter(x => x !== name) : [...old, name]);
+  return <SafeAreaView style={s.page}>
+    <StatusBar style="dark" />
+    <View style={s.bar}><Text style={s.brand}>FITWISE</Text>
+      <Pressable style={s.icon} accessibilityRole="button" accessibilityLabel="보유 아이템 보기" accessibilityState={{selected:showSaved}} onPress={()=>setShowSaved(!showSaved)}>
+        <View style={s.hook}/><View style={s.left}/><View style={s.right}/><View style={s.base}/>
+      </Pressable>
+    </View>
+    <ScrollView contentContainerStyle={s.content}>
+      {!showSaved && <Image source={require('../../assets/hero.jpg')} style={s.hero} accessibilityLabel="햇살이 비치는 행거"/>}
+      <Text style={s.heading}>{showSaved ? '보유 아이템' : '에센셜 컬렉션'}</Text>
+      {showSaved && !saved.length && <Text>컬렉션에서 가지고 있는 옷을 표시해 주세요.</Text>}
+      {pieces.filter(p=>!showSaved || saved.includes(p.name)).map(p=><View key={p.name} style={s.row}>
+        <Image source={p.photo} style={s.photo}/><View style={s.info}><Text style={s.name}>{p.name}</Text><Text>AI 제작 가상 의류</Text>
+        <Pressable accessibilityRole="button" accessibilityState={{selected:saved.includes(p.name)}} onPress={()=>toggle(p.name)} style={s.button}><Text>{saved.includes(p.name)?'보유 중 · 해제':'보유 표시'}</Text></Pressable></View>
+      </View>)}
+    </ScrollView>
+    <View style={s.bar}><Pressable style={s.button} onPress={()=>setShowSaved(false)}><Text>컬렉션</Text></Pressable><Link href="/search" style={s.button}>구매 조건 검색</Link></View>
+  </SafeAreaView>;
 }
-
-const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: colors.canvas },
-  content: { paddingHorizontal: 20, paddingTop: 32, paddingBottom: 56 },
-  headerBlock: { gap: 12, marginBottom: 24 },
-  eyebrow: { color: colors.walnut, fontSize: 11, fontWeight: '800', letterSpacing: 1.7 },
-  heading: { color: colors.ink, fontSize: 38, fontWeight: '800', lineHeight: 44, letterSpacing: -1.2 },
-  description: { color: colors.muted, fontSize: 15, lineHeight: 23, marginBottom: 12 },
-  label: { color: colors.inkSoft, fontSize: 13, fontWeight: '700', marginTop: 6 },
-  input: { backgroundColor: colors.surface, borderColor: colors.line, borderWidth: 1, borderRadius: 16, color: colors.ink, fontSize: 16, padding: 16 },
-  queryInput: { minHeight: 116, textAlignVertical: 'top' },
-  validation: { color: colors.danger, fontSize: 13 },
-  cta: { alignItems: 'center', backgroundColor: colors.walnut, borderRadius: 16, padding: 17, marginTop: 6 },
-  ctaPressed: { opacity: 0.82 },
-  ctaText: { color: colors.surface, fontSize: 16, fontWeight: '800' },
-  stateBox: { backgroundColor: colors.surfaceRaised, borderRadius: 20, padding: 20, gap: 8, marginTop: 8 },
-  stateTitle: { color: colors.ink, fontSize: 18, fontWeight: '700' },
-  stateBody: { color: colors.muted, fontSize: 14, lineHeight: 21 },
-  retry: { alignSelf: 'flex-start', borderColor: colors.amber, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 9, marginTop: 8 },
-  retryText: { color: colors.walnut, fontWeight: '700' },
-  resultHeader: { gap: 8, marginTop: 20 },
-  resultTitle: { color: colors.ink, fontSize: 28, fontWeight: '800' },
-  separator: { height: 14 },
-  footer: { color: colors.muted, textAlign: 'center', fontSize: 11, marginTop: 30 },
+const line={position:'absolute' as const,height:2,backgroundColor:'#503929'};
+const s=StyleSheet.create({
+page:{flex:1,backgroundColor:'#F7F3ED'},bar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:20,paddingVertical:6},brand:{fontSize:28,fontWeight:'800',color:'#392B23'},icon:{width:48,height:48},hook:{position:'absolute',left:21,top:9,width:7,height:10,borderWidth:2,borderColor:'#503929',borderRadius:5},left:{...line,left:9,top:23,width:17,transform:[{rotate:'-29deg'}]},right:{...line,left:23,top:23,width:17,transform:[{rotate:'29deg'}]},base:{...line,left:9,top:28,width:31},content:{padding:18,gap:16},hero:{width:'100%',height:190,borderRadius:12},heading:{fontSize:24,fontWeight:'700',color:'#392B23'},row:{flexDirection:'row',gap:16,alignItems:'center',backgroundColor:'#FFFDF9',padding:12,borderRadius:12},photo:{width:98,height:128,borderRadius:6},info:{flex:1,gap:6},name:{fontSize:17,fontWeight:'600'},button:{minHeight:44,padding:12,backgroundColor:'#EADFD2',borderRadius:8,overflow:'hidden'}
 });
